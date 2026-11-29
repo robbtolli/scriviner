@@ -18,6 +18,7 @@ export default defineConfig({
             { label: '← Back to Website', link: '/' },
             { label: '📥 Download App', link: '/download/' },
             { label: '🎲 Dice Caster', link: '/dice/' },
+            { label: '✉️ Support', link: '/support/' },
           ],
         },
         {
