@@ -230,6 +230,35 @@ flowchart TD
    flutter run -t lib/main_dice.dart --flavor dice
    ```
 
+### Installing & Updating on iPad (USB)
+
+1. **Prepare the iPad & Mac**:
+   - Connect the iPad to your Mac via USB, unlock it, and tap **Trust** on the *"Trust This Computer?"* prompt.
+   - On iPadOS 16+, enable **Settings → Privacy & Security → Developer Mode** and restart if prompted.
+   - Ensure Xcode is installed and your Apple account for team `9Z4P72566C` (configured in `ios/Runner.xcodeproj/project.pbxproj`) is signed in under **Xcode → Settings → Accounts**.
+   - On a first-time install with a development or free-team profile, trust the developer certificate on the iPad under **Settings → General → VPN & Device Management**.
+
+2. **Install or Update via Flutter CLI (Recommended)**:
+   ```bash
+   # Find your connected iPad's device ID
+   flutter devices
+
+   # Refresh dependencies
+   flutter pub get
+
+   # Build and install/update in Release mode (runs standalone without a debugger attached)
+   flutter build ios --release
+   flutter install -d <ipad-device-id>
+   ```
+   Alternatively, run directly in release mode with `flutter run --release -d <ipad-device-id>` (or omit `--release` for a debug session with hot reload).
+
+3. **Alternative — Install or Update via Xcode**:
+   - Run `flutter pub get`, then open `ios/Runner.xcworkspace` (not `.xcodeproj`).
+   - Select the **Runner** scheme and choose your connected **iPad** as the destination.
+   - Verify **Automatically manage signing** in **Runner → Signing & Capabilities**, then press **`⌘R`** to build and install.
+
+> **Updating:** Installing with the same bundle ID (`com.tollitech.scrivener`) and signing team updates the app in place and preserves your local Drift SQLite character database. Free Apple ID (Personal Team) profiles expire after 7 days and require re-installing over USB.
+
 ---
 
 ## Verification & Testing
